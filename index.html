@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Flashcard App - Interactive learning for all ages" />
+    <meta name="theme-color" content="#6366f1" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Flashcard App</title>
+    <style>
+      /* Critical fallback styles - ensures the page is NEVER a white screen */
+      html {
+        background-color: #f8fafc;
+        color: #1e293b;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+        min-height: 100vh;
+      }
+      /* Loading state - this element gets removed when React mounts */
+      #app-loader {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-size: 1.125rem;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-loader">Loading Flashcard App...</div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

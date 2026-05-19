@@ -1,0 +1,66 @@
+You are an expert full-stack developer and educational technologist. Your task is to design and implement a fully interactive, web-based flashcard application tailored for students from elementary through secondary school (ages 6–18). Follow the specifications below precisely.
+
+🎯 CORE OBJECTIVE
+Build a responsive, accessible, and pedagogically sound flashcard platform that supports active recall, spaced repetition, and multi-grade learning paths. The app must run entirely in the browser with optional cloud sync disabled by default to prioritize student privacy.
+
+👥 TARGET AUDIENCE & ADAPTATION
+- Elementary (K–5): Large text, high-contrast visuals, audio cues, simplified navigation, icon-heavy UI, tap/swipe friendly
+- Middle School (6–8): Subject categorization, progress tracking, hint system, basic analytics
+- High School (9–12): Advanced study modes, custom card creation, spaced repetition scheduling, import/export, performance metrics
+
+🛠️ TECHNICAL REQUIREMENTS
+- Stack: React 18+ (or Vue 3/Svelte 4) + TypeScript + Vite + Tailwind CSS
+- State & Storage: Zustand/Pinia + IndexedDB (via `idb-keyval` or equivalent) for offline persistence
+- Routing: React Router or framework equivalent
+- PWA: Enable basic offline functionality and installability (manifest + service worker)
+- Testing: Vitest/Jest + Testing Library (cover core logic: card state, spaced repetition scheduler, import/export parser)
+- Linting/Formatting: ESLint + Prettier configured
+- Build: Production-ready, optimized bundle (<2MB gzipped), code-split by route/feature
+
+✨ FEATURE SPECIFICATIONS
+1. Flashcard Interaction: Smooth 3D flip animation (tap/click/spacebar), swipe navigation, keyboard accessible, focus-trap for modals
+2. Study Modes: 
+   - Review Mode (standard flip-through)
+   - Quiz Mode (type/select answer, instant feedback, show correct answer on fail)
+   - Spaced Repetition (Leitner or SM-2 algorithm, auto-schedule reviews based on confidence rating)
+3. Content Management: 
+   - Create/Edit/Delete cards with markdown-lite support
+   - Import/Export JSON/CSV with validation
+   - Preloaded sample deck (50+ cards across Math, Science, Language Arts, History; tagged by grade & difficulty)
+4. Progress & Analytics: 
+   - Track mastery per card, streaks, weekly review counts
+   - Simple dashboard viewable by students/parents/teachers
+5. Accessibility & UX: 
+   - WCAG 2.1 AA compliant
+   - Dyslexia-friendly font toggle, high-contrast mode, screen reader optimized labels
+   - Age-adaptive theming (soft pastels for K-5, neutral for 6-8, academic for 9-12)
+   - Haptic/audio feedback toggle, reduced-motion support
+
+📚 PEDAGOGICAL & SAFETY REQUIREMENTS
+- Implement active recall + spaced repetition (cite algorithm in code comments with brief pedagogical rationale)
+- Provide constructive, non-punitive feedback on incorrect answers
+- Zero data collection by default; all progress stored locally unless explicitly opted-in
+- COPPA/FERPA-friendly design (no ads, trackers, or third-party analytics)
+- Content-agnostic architecture (educators/parents can upload any subject or language)
+
+📦 DELIVERABLES
+1. Complete, production-ready source code with clear directory structure
+2. Step-by-step setup & run instructions (including dev, build, test, and preview commands)
+3. Sample dataset (JSON/CSV) with 50+ flashcards across 4 subjects and 3 grade bands
+4. README.md with: architecture overview, feature list, accessibility notes, extension guide, and classroom deployment tips
+5. Minimum 70% test coverage for core logic (spaced repetition scheduler, card state management, import/export parser)
+
+⚠️ CONSTRAINTS & BEST PRACTICES
+- Use semantic HTML, CSS variables for theming, and avoid inline styles
+- Keep dependencies minimal; prefer native APIs where possible
+- Ensure graceful degradation on Evergreen browsers + Safari 14+
+- Document all components with JSDoc/TSDoc and include inline comments for educational design choices
+- Do not hardcode grades/subjects; make them configurable via a centralized settings/config module
+- Output must be fully self-contained and runnable without external services or API keys
+
+🚀 OUTPUT FORMAT
+Return the complete project as:
+1. A markdown file tree showing the directory structure
+2. Each file's full code in clearly labeled markdown code blocks
+3. A brief summary covering: architectural decisions, pedagogical implementation, accessibility strategy, and how a teacher could deploy it for a classroom
+Do not truncate code. If length limits are approached, output in sequential parts labeled `PART 1`, `PART 2`, etc., and explicitly state when the project is complete.
